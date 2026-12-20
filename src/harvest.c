@@ -934,6 +934,11 @@ fdr_harvest_run(struct fdr_instance *insp, const struct fdr_item *item)
 				    item->target, &space_ok, &warned_space,
 				    &last_space_check) != 0)
 					break;
+				writefd = newfd;
+				if (fdr_space_check_run(writefd, insp,
+				    item->target, &space_ok, &warned_space,
+				    &last_space_check) != 0)
+					break;
 				bytes_since_space_check = 0;
 				if (!space_ok) {
 					fdr_count_drop((size_t)n);
